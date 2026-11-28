@@ -1,0 +1,1 @@
+{"string":[{"name":"module_desc","value":"meow-ohos：只跑 meow-rs 的 HarmonyOS 代理客户端"},{"name":"app_name","value":"Meow"},{"name":"EntryAbility_desc","value":"meow-ohos 主界面"},{"name":"EntryAbility_label","value":"Meow"},{"name":"MeowVpnExtensionAbility_desc","value":"meow VPN 扩展（TUN，第二阶段）"},{"name":"MeowVpnExtensionAbility_label","value":"Meow VPN"}]}
