@@ -1,0 +1,9 @@
+# meow-ohos 的 cargo 配置。
+#
+# 关键：boring-sys 会把未知 Unix target 默认当成 libstdc++ 处理，
+# 但 HarmonyOS NDK 自带的是 libc++。不加下面这三行，编 BoringSSL 会挂。
+# 来源：Paws 的 .cargo/config.toml（同一行，同一原因）。
+[env]
+BORING_BSSL_RUST_CPPLIB_aarch64_unknown_linux_ohos = "c++"
+BORING_BSSL_RUST_CPPLIB_armv7_unknown_linux_ohos = "c++"
+BORING_BSSL_RUST_CPPLIB_x86_64_unknown_linux_ohos = "c++"
