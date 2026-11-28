@@ -1,0 +1,10 @@
+{
+  "name": "meow-ohos",
+  "version": "0.1.0",
+  "description": "Lean HarmonyOS proxy client powered by meow-rs (ArkTS + Rust FFI)",
+  "license": "MIT",
+  "devDependencies": {
+    // TODO(v0.1)：版本号按所装 DevEco Studio 的版本改（DevEco 自带的 hvigor-ohos-plugin）。
+    "@ohos/hvigor-ohos-plugin": "5.0.0"
+  }
+}
