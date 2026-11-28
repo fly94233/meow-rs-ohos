@@ -1,0 +1,45 @@
+[package]
+name = "meow-ohos-ffi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "Plain C ABI over meow-rs for HarmonyOS (no JNI)"
+license = "MIT"
+publish = false
+
+[lib]
+name = "meow_ohos_ffi"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# 独立 crate（照 shadowsocks-ohos 的 sslocal-ffi：自带 [workspace]，不进别的工作区）。
+[workspace]
+
+[dependencies]
+# meow-rs：pin 到 Paws 在用的同一个 rev，这个 rev 已包含 PR #776
+#（SocketProtector trait + set_socket_protector + set_bootstrap_host_resolver，
+#2026-11-09 合并进 main）。features 照 Paws：anytls + boring-tls + simple-obfs。
+meow-common = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db" }
+meow-config = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db", features = ["anytls", "boring-tls"] }
+meow-dns = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db", default-features = false }
+meow-listener = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db" }
+meow-proxy = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db", features = ["default", "anytls"], default-features = false }
+meow-trie = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db" }
+meow-rules = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db" }
+meow-transport = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db", default-features = false, features = ["simple-obfs"] }
+meow-tunnel = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db" }
+
+# meow 自带的 lwIP 用户态协议栈（M2 才用：TUN fd 进来的包走它转成 TCP/UDP 流）。
+# 形态照 Paws：meow-rs 仓库里的 meow-lwip 包，不是 crates.io 上的 lwip。
+lwip = { git = "https://github.com/meow-rs/meow-rs", rev = "8e4e948464656380f46f3a98cb168fc35d7708db", package = "meow-lwip" }
+
+# M2 备选 TUN 栈：netstack-smoltcp（Paws 也依赖它）。v0.1 先不引，等 M2 再决定
+# 用 meow-lwip 还是 smoltcp，二者只留一个。
+# netstack-smoltcp = "0.2"
+
+tokio = { version = "1", features = ["full", "macros", "rt", "rt-multi-thread", "sync", "time", "net", "fs", "io-util"] }
+libc = "0.2"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+log = "0.4"
